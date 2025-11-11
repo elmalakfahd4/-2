@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#667eea"/>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>حاسبة البليت المتكاملة - فهد عبدالعزيز</title>
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Arial', 'Tahoma', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 15px;
+        min-height: 100vh;
+        line-height: 1.6;
+    }
+    
+    .install-banner {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        padding: 15px;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        display: none;
+    }
+    
+    .install-btn {
+        background: white;
+        color: #e74c3c;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    
+    .header h1 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+    
+    .header p {
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+    
+    .developer-banner {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #34495e;
+        font-size: 15px;
+    }
+    
+    input, select {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #bdc3c7;
+        border-radius: 10px;
+        font-size: 16px;
+        background: #f8f9fa;
+        transition: all 0.3s;
+    }
+    
+    input:focus, select:focus {
+        border-color: #3498db;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        outline: none;
+    }
+    
+    .calculate-btn {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+        padding: 18px;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        width: 100%;
+        cursor: pointer;
+        margin-top: 15px;
+        box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        transition: all 0.3s;
+    }
+    
+    .calculate-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+    }
+    
+    .result {
+        background: linear-gradient(135deg, #ecf0f1, #dfe6e9);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 25px;
+        text-align: center;
+        display: none;
+        border: 3px solid #3498db;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .result h3 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 20px;
+    }
+    
+    .billet-result {
+        font-size: 26px;
+        color: #e74c3c;
+        font-weight: bold;
+        margin: 15px 0;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .contact-section {
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 25px;
+        text-align: center;
+    }
+    
+    .contact-section h4 {
+        margin-bottom: 15px;
+        font-size: 18px;
+        color: #ecf0f1;
+    }
+    
+    .phone-numbers {
+        font-size: 18px;
+        font-weight: bold;
+        margin: 10px 0;
+        direction: ltr;
+    }
+    
+    .whatsapp-btn {
+        display: inline-block;
+        background: #25D366;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 10px;
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    
+    .features {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 15px 0;
+    }
+    
+    .features h4 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .features ul {
+        text-align: right;
+        padding-right: 20px;
+    }
+    
+    .features li {
+        margin-bottom: 8px;
+        color: #34495e;
+    }
+    </style>
+</head>
+<body>
+    <!-- بانر التثبيت -->
+    <div class="install-banner" id="installBanner">
+        <h3>📱 ثبّت التطبيق على جهازك</h3>
+        <p>احصل على تجربة أفضل مع التطبيق المثبّت</p>
+        <button class="install-btn" id="installButton">تثبيت التطبيق الآن</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧮 حاسبة البليت المتكاملة</h1>
+            <p>تطبيق متخصص لصناعة الألومنيوم</p>
+        </div>
+        
+        <div class="developer-banner">
+            <h3>مقدمة من المهندس فهد عبدالعزيز</h3>
+            <p>خبرة أكثر من 10 سنوات في مجال البثق</p>
+        </div>
+
+        <div class="features">
+            <h4>✨ المميزات:</h4>
+            <ul>
+                <li>✅ حساب دقيق لطول البليت</li>
+                <li>✅ دعم جميع أنواع السبائك</li>
+                <li>✅ نظام إدارة القوالب</li>
+                <li>✅ العمل بدون إنترنت</li>
+                <li>✅ تطبيق سريع وخفيف</li>
+            </ul>
+        </div>
+        
+        <div class="form-group">
+            <label for="numOpenings">🔧 عدد فتحات القالب:</label>
+            <input type="number" id="numOpenings" value="4" min="1">
+        </div>
+        
+        <div class="form-group">
+            <label for="rodWeight">⚖️ وزن العود لـ 6 متر (كجم):</label>
+            <input type="number" id="rodWeight" value="1.2" step="0.01">
+        </div>
+        
+        <div class="form-group">
+            <label for="numCuts">✂️ عدد القصات المطلوبة:</label>
+            <input type="number" id="numCuts" value="8" min="1">
+        </div>
+        
+        <div class="form-group">
+            <label for="billetDiameter">📐 قطر البليت (بوصة):</label>
+            <select id="billetDiameter">
+                <option value="5">5 بوصة</option>
+                <option value="6">6 بوصة</option>
+                <option value="7" selected>7 بوصة</option>
+                <option value="8">8 بوصة</option>
+                <option value="9">9 بوصة</option>
+                <option value="10">10 بوصة</option>
+            </select>
+        </div>
+        
+        <button class="calculate-btn" onclick="calculateBilletLength()">
+            🧮 احسب طول البليت
+        </button>
+        
+        <div id="result" class="result">
+            <h3>📊 نتائج الحساب</h3>
+            
+            <div class="billet-result">
+                📐 الطول المناسب: <span id="billetLength">0</span> سم
+            </div>
+            
+            <div style="color: #7f8c8d; font-size: 16px; margin: 10px 0;">
+                ⚖️ الوزن التقريبي: <span id="billetWeight">0</span> كجم
+            </div>
+            
+            <div style="background: #e8f6f3; padding: 12px; border-radius: 8px; margin-top: 15px;">
+                <strong>💡 ملاحظة:</strong> تم حساب الهالك وعامل الأمان تلقائياً
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h4>📞 للاستفسارات والطلبات</h4>
+            <div class="phone-numbers">
+                01124006047 - 01120440740
+            </div>
+            <a href="https://wa.me/201124006047" class="whatsapp-btn" target="_blank">
+                💬 محادثة واتساب
+            </a>
+        </div>
+    </div>
+
+    <script>
+    // دالة الحساب الأساسية
+    function calculateBilletLength() {
+        const numOpenings = parseInt(document.getElementById('numOpenings').value) || 0;
+        const rodWeight = parseFloat(document.getElementById('rodWeight').value) || 0;
+        const numCuts = parseInt(document.getElementById('numCuts').value) || 0;
+        const billetDiameter = document.getElementById('billetDiameter').value;
+        
+        // أوزان البليت لكل قطر (كجم/سم)
+        const weights = {
+            '5': 0.342, '6': 0.492, '7': 0.670, 
+            '8': 0.875, '9': 1.107, '10': 1.367
+        };
+        
+        const weightPerCm = weights[billetDiameter] || 0.670;
+        const totalRodsCount = numOpenings * numCuts;
+        const totalRodsWeight = rodWeight * totalRodsCount;
+        const finalWeight = totalRodsWeight * 1.05 * 1.10; // هالك 5% + أمان 10%
+        const billetLengthCm = finalWeight / weightPerCm;
+        const billetWeightKg = billetLengthCm * weightPerCm;
+        
+        document.getElementById('billetLength').textContent = billetLengthCm.toFixed(1);
+        document.getElementById('billetWeight').textContent = billetWeightKg.toFixed(1);
+        document.getElementById('result').style.display = 'block';
+        
+        // تأثير سلس لإظهار النتيجة
+        document.getElementById('result').scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+        });
+    }
+
+    // ========== PWA INSTALLATION CODE ==========
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installButton = document.getElementById('installButton');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // إظهار بانر التثبيت بعد 5 ثوان
+        setTimeout(() => {
+            installBanner.style.display = 'block';
+        }, 5000);
+    });
+
+    installButton.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                installBanner.style.display = 'none';
+                showMessage('✅ تم تثبيت التطبيق بنجاح!');
+            }
+            deferredPrompt = null;
+        }
+    });
+
+    window.addEventListener('appinstalled', () => {
+        installBanner.style.display = 'none';
+        deferredPrompt = null;
+        showMessage('🎉 التطبيق مثبت على جهازك!');
+    });
+
+    // دالة لعرض الرسائل
+    function showMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.textContent = message;
+        messageDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        `;
+        document.body.appendChild(messageDiv);
+        setTimeout(() => {
+            document.body.removeChild(messageDiv);
+        }, 3000);
+    }
+
+    // Service Worker للتثبيت
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js')
+                .then(function(registration) {
+                    console.log('✅ ServiceWorker مسجل بنجاح:', registration.scope);
+                    showMessage('🚀 التطبيق جاهز للتثبيت!');
+                })
+                .catch(function(err) {
+                    console.log('❌ فشل تسجيل ServiceWorker:', err);
+                });
+        });
+    }
+
+    // إظهار رسالة ترحيب
+    window.addEventListener('load', function() {
+        setTimeout(() => {
+            console.log('🧮 حاسبة البليت جاهزة للاستخدام!');
+        }, 1000);
+    });
+    </script>
+</body>
+</html>
